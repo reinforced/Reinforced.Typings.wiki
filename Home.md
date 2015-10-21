@@ -456,14 +456,14 @@
 
  Export configuration builder for class 
 
-T:[[|]]
+
 
 ---
 # T:Reinforced.Typings.Fluent.TypeConfigurationBuilder`1
 
  Configuration builder for type 
 
-TType:[[|]]
+
 
 ---
 # T:Reinforced.Typings.Fluent.Interfaces.ITypeConfigurationBuilder
@@ -519,7 +519,7 @@ TType:[[|]]
 
  Core fluent export configuration interface 
 
-TAttributePrototype:[[Attribute prototype for specified member|Attribute prototype for specified member]]
+
 
 ---
 ##### P:Reinforced.Typings.Fluent.Interfaces.IExportConfiguration`1.AttributePrototype
@@ -996,7 +996,7 @@ Returns: Fluent
 
  Includes specified type to resulting typing exported as interface 
 
-T:[[Type to include|Type to include]]|Name | Description |
+|Name | Description |
 |-----|------|
 |builder: |Configuration builder|
 Returns: Fluent
@@ -1026,7 +1026,7 @@ Returns: Fluent
 
  Includes specified type to resulting typing exported as TypeScript class 
 
-T:[[Type to include|Type to include]]|Name | Description |
+|Name | Description |
 |-----|------|
 |builder: |Configuration builder|
 Returns: Fluent
@@ -1056,7 +1056,7 @@ Returns: Fluent
 
  Includes specified type to resulting typing exported as TypeScript enumeration 
 
-T:[[Type to include|Type to include]]|Name | Description |
+|Name | Description |
 |-----|------|
 |builder: |Configuration builder|
 Returns: Fluent
@@ -1086,7 +1086,7 @@ Returns: Fluent
 
  Retrieves configuration builder for particular enumeration value 
 
-T:[[Enumeration type|Enumeration type]]|Name | Description |
+|Name | Description |
 |-----|------|
 |conf: |Configuration builder|
 |Name | Description |
@@ -1116,7 +1116,7 @@ Returns: Configuration builder
 
  Configuration builder for Enum type 
 
-TEnum:[[|]]
+
 
 ---
 # T:Reinforced.Typings.Fluent.Interfaces.IEnumConfigurationBuidler
@@ -1179,7 +1179,7 @@ TEnum:[[|]]
 
  Configuration builder for interface 
 
-TInterface:[[|]]
+
 
 ---
 # T:Reinforced.Typings.Fluent.MethodExportConfiguration
@@ -1207,7 +1207,7 @@ TInterface:[[|]]
 
  Parses supplied lambda expression and retrieves PropertyInfo from it 
 
-T1:[[T1|T1]]T2:[[T2|T2]]|Name | Description |
+|Name | Description |
 |-----|------|
 |lambda: |Property Lambda expression|
 Returns: PropertyInfo referenced by this expression
@@ -1231,7 +1231,7 @@ Returns: PropertyInfo referenced by this expression
 
  Parses supplied lambda expression and retrieves PropertyInfo from it 
 
-T1:[[T1|T1]]T2:[[T2|T2]]|Name | Description |
+|Name | Description |
 |-----|------|
 |lambda: |Property Lambda expression|
 Returns: PropertyInfo referenced by this expression
@@ -1274,7 +1274,7 @@ Returns: PropertyInfo referenced by this expression
 
  Parameter mock for specified type 
 
-T:[[Parameter type|Parameter type]]Returns: Mock
+Returns: Mock
 
 
 
@@ -1283,7 +1283,7 @@ T:[[Parameter type|Parameter type]]Returns: Mock
 
  Parameter mock with parameter configuration 
 
-T:[[Parameter type|Parameter type]]|Name | Description |
+|Name | Description |
 |-----|------|
 |configuration: |Fluent parameter configuration|
 Returns: Mock
@@ -1763,7 +1763,7 @@ Returns: Fluent
 
  TypeScript code generator interface 
 
-TElement:[[|]]
+
 
 ---
 ##### M:Reinforced.Typings.Generators.ITsCodeGenerator`1.Generate(`0,Reinforced.Typings.TypeResolver,Reinforced.Typings.WriterWrapper)
@@ -1945,7 +1945,7 @@ TElement:[[|]]
 
  Exports list of type members 
 
-T:[[Type member type|Type member type]]|Name | Description |
+|Name | Description |
 |-----|------|
 |element: |Exporting class|
 |Name | Description |
@@ -2746,7 +2746,7 @@ Returns: Access modifier text
 
  Reteieves code generator instance for specified type member. Also this method considers Typings attribute and instantiates generator specified there if necessary 
 
-T:[[Type member info type|Type member info type]]|Name | Description |
+|Name | Description |
 |-----|------|
 |member: |Type member info|
 |Name | Description |
@@ -2805,5 +2805,8 @@ Returns:
 |t: |Specified type|
 Returns: Typescript-friendly type name
 
+
+
 ---
+
 
