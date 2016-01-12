@@ -2,6 +2,24 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
 
 **Important!** If attributes configuration contrary to the fluent configuration then RT will act according to **fluent** configuration.
 
+## Table of contents
+-   [Starting with fluent configuration](#starting-with-fluent-configuration)
+-   [Configuration builder methods - single and
+    plural](#configuration-builder-methods---single-and-plural)
+-   [Additional `ConfigurationBuilder`
+    methods](#additional-configurationbuilder-methods)
+    -   [TryLookupDocumentationForAssembly](#trylookupdocumentationforassembly)
+-   [Fluent methods for types](#fluent-methods-for-types)
+    -   [Interface](#interface)
+    -   [Class](#class)
+    -   [Enum](#enum)
+-   [Fluent methods for members](#fluent-methods-for-members)
+    -   [Method](#method)
+    -   [Property](#property)
+    -   [Enum value](#enum-value)
+    -   [Method parameter](#method-parameter)
+
+
 ## Starting with fluent configuration
 To enable fluent configuration for Reinforced.Typings follow 2 simple steps:
 
