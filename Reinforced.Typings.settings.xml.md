@@ -3,7 +3,9 @@ therefore settings file is basically piece of MSBuild script.
 This file is being imported to your `.csproj` during each build the same way
 as Reinforced.Typings.targets that is located in its package `/build` directory.
 
-Reinforced.Typings has completely few build parameters.
+Reinforced.Typings has completely few build parameters that are listed below.
+
+Default Reinforced.Typings.settings.xml file is located [here](https://github.com/reinforced/Reinforced.Typings/blob/master/package/content/Reinforced.Typings.settings.xml)
 ##<a name="_toc"></a> Table of contents
 - [RtTargetFile](#RtTargetFile)
 - [RtConfigurationMethod](#RtConfigurationMethod)
