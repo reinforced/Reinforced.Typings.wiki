@@ -5,19 +5,18 @@ as Reinforced.Typings.targets that is located in its package `/build` directory.
 
 Reinforced.Typings has completely few build parameters.
 ##<a name="_toc"></a> Table of contents
-- [RtDisable](#RtDisable)
-- [RtGenerateDocumentation](#RtGenerateDocumentation)
-- [RtCamelCaseForProperties](#RtCamelCaseForProperties)
-- [RtCamelCaseForMethods](#RtCamelCaseForMethods)
-- [RtBypassTypeScriptCompilation](#RtBypassTypeScriptCompilation)
-- [RtRootNamespace](#RtRootNamespace)
-- [RtTargetDirectory](#RtTargetDirectory)
-- [RtDivideTypesAmongFiles](#RtDivideTypesAmongFiles)
-- [RtExportPureTypings](#RtExportPureTypings)
-- [RtWriteWarningComment](#RtWriteWarningComment)
-- [RtConfigurationMethod](#RtConfigurationMethod)
 - [RtTargetFile](#RtTargetFile)
-
+- [RtConfigurationMethod](#RtConfigurationMethod)
+- [RtWriteWarningComment](#RtWriteWarningComment)
+- [RtExportPureTypings](#RtExportPureTypings)
+- [RtDivideTypesAmongFiles](#RtDivideTypesAmongFiles)
+- [RtTargetDirectory](#RtTargetDirectory)
+- [RtRootNamespace](#RtRootNamespace)
+- [RtBypassTypeScriptCompilation](#RtBypassTypeScriptCompilation)
+- [RtCamelCaseForMethods](#RtCamelCaseForMethods)
+- [RtCamelCaseForProperties](#RtCamelCaseForProperties)
+- [RtGenerateDocumentation](#RtGenerateDocumentation)
+- [RtDisable](#RtDisable)
 ##<a name="RtTargetFile"></a> RtTargetFile (string)
 This property points target file where to put generated sources. 
 It is not used if `RtDivideTypesAmongFiles='true'` specified.
