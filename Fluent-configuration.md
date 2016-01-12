@@ -17,7 +17,7 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
     -   [Method parameter](#method-parameter)
 
 ## Starting with fluent configuration
-To enable fluent configuration for Reinforced.Typings follow 2 simple steps:
+To enable fluent configuration for Reinforced.Typings follow 3 simple steps:
 
 1. Create static class containing static method that consumes instance of `Reinforced.Typings.Fluent.ConfigurationBuilder` as follows:
 
