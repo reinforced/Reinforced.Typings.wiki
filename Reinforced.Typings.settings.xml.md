@@ -17,6 +17,7 @@ Reinforced.Typings has completely few build parameters.
 - [RtCamelCaseForProperties](#RtCamelCaseForProperties)
 - [RtGenerateDocumentation](#RtGenerateDocumentation)
 - [RtDisable](#RtDisable)
+
 ##<a name="RtTargetFile"></a> RtTargetFile (string)
 This property points target file where to put generated sources. 
 It is not used if `RtDivideTypesAmongFiles='true'` specified.
