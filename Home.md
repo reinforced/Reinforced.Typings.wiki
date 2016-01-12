@@ -47,9 +47,9 @@ Simpliest way to start working with RT is using attribute configuration. Let's t
         // fold
     }
     ```
-3. Rebuild your solution
+3. Rebuild your project
 4. According to default value of `RtTargetFile` parameter specified in [[Reinforced.Typings.settings.xml]], generated code droped to `$(ProjectDir)Scripts\project.ts`. So you need to add this file to your solution. To do that in VisualStudio navigate to your project's `/Scripts` folder. Then Right click - "Add Existing item..." - Locate project.ts - Press "Add". Or locate generated file in Windows explorer then drag generated file into VisualStudio and drop it inside `/Scripts` folder.
-5. Reference generated .ts file in other TypeScripts. Contents of generated file are:
+5. Feel free to reference generated .ts file in your other TypeScripts. Contents of generated file are:
 
     ```javascript
     module _your_namespace_ {
