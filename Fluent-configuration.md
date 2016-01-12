@@ -4,11 +4,8 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
 
 ## Table of contents
 -   [Starting with fluent configuration](#starting-with-fluent-configuration)
--   [Configuration builder methods - single and
-    plural](#configuration-builder-methods---single-and-plural)
--   [Additional `ConfigurationBuilder`
-    methods](#additional-configurationbuilder-methods)
-    -   [TryLookupDocumentationForAssembly](#trylookupdocumentationforassembly)
+-   [Configuration builder methods - single and plural](#configuration-builder-methods---single-and-plural)
+-   [Additional `ConfigurationBuilder` methods](#additional-configurationbuilder-methods)
 -   [Fluent methods for types](#fluent-methods-for-types)
     -   [Interface](#interface)
     -   [Class](#class)
@@ -18,7 +15,6 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
     -   [Property](#property)
     -   [Enum value](#enum-value)
     -   [Method parameter](#method-parameter)
-
 
 ## Starting with fluent configuration
 To enable fluent configuration for Reinforced.Typings follow 2 simple steps:
