@@ -159,6 +159,7 @@ Properties:
 *Applicable to:* anything
 
 This attribute has no properties
+
 [Back to TOC](#_toc)
 
 ##<a name="TsAddTypeReference"></a> TsAddTypeReference (_not required_)
