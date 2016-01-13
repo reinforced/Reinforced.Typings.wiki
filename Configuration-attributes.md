@@ -167,7 +167,7 @@ This attribute has no properties
 
 *Applicable to:* class
 
-This attribute only makes sense in case of [[Export to multiple files]]
+This attribute only makes sense in case of [[Export to multiple files|Configuring-multiple-files-export]]
 
 | Property name | Type | Default | Description |
 |---------------|------|---------------|-------------|
@@ -180,7 +180,7 @@ This attribute only makes sense in case of [[Export to multiple files]]
 
 *Applicable to:* class
 
-This attribute only makes sense in case of [[Export to multiple files]]
+This attribute only makes sense in case of [[Export to multiple files|Configuring-multiple-files-export]]
 
 | Property name | Type | Default | Description |
 |---------------|------|---------------|-------------|
