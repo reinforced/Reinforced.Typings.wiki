@@ -125,7 +125,7 @@ public static void Configure(ConfigurationBuilder builder)
     );           
 }
 ```
-Classes, interfaces and enums are exported differently. For further information see which fluent methods present for [interfaces](#InterfaceConfigurationBuilder), [classes](#ClassConfigurationBuilder) and [enums](#EnumConfigurationBuilder).
+Classes, interfaces and enums are exported differently. For further information see which fluent methods present for [interfaces](#interface), [classes](#class) and [enums](#enum).
 
 ## Additional `ConfigurationBuilder` methods
 Besides methods mentioned above `ConfigurationBuilder` has 2 more:
@@ -143,18 +143,92 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 
 ## Fluent methods for types
 
-###<a name="ClassConfigurationBuilder"></a> Class
+### Interface
+| Methods family  | Description |
+|--------------|-------------|
+| WithProperty/With*Properties | Contains 7 different overloads allowing to variously select properties to be included to typing for specified type. Note that all **there is not auto-export in fluent configuration**. You must specify which properties to export and configuration for exporting them. See [property configuration](#property) for all avaiable property exporting configuration methods. |
+| WithMethod/With*Methods | Contains 11 different overloads to variously select methods to be included to typing for specified type as class/interface functions. Note that all **there is not auto-export in fluent configuration**. You must specify which methods to export and configuration for exporting them. See [method configuration](#method) for all avaiable method exporting configuration methods. Also some of overloads allow to specify export configuration for method parameters. Refer to [this](#method-parameter) section to see how to specify configuration for methods parameters. |
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| AddReference | Allows to specify additional paths or types that will be added as `///<reference ... >` directive to file containing type being configured. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| ExportTo | Specifies file where current type will be exported to. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| OverrideName | Overrides name |
+| DontIncludeToNamespace | Configures exporter dont to export type to corresponding namespace |
+| OverrideNamespace | Configures exporter to export type to specified namespace |
+| AutoI | Forces exporter to add I letter as interface prefix. |
 
-###<a name="EnumConfigurationBuilder"></a> Enum
 
-###<a name="InterfaceConfigurationBuilder"></a> Interface
+### Class
+| Method family  | Description |
+|--------------|-------------|
+| WithProperty/With*Properties | Contains 7 different overloads allowing to variously select properties to be included to typing for specified type. Note that all **there is not auto-export in fluent configuration**. You must specify which properties to export and configuration for exporting them. See [property configuration](#property) for all avaiable property exporting configuration methods. |
+| WithField/With*Fields | Mostly similar to WithProperty/With*Properties but for class fields |
+| WithMethod/With*Methods | Contains 11 different overloads to variously select methods to be included to typing for specified type as class/interface functions. Note that all **there is not auto-export in fluent configuration**. You must specify which methods to export and configuration for exporting them. See [method configuration](#method) for all avaiable method exporting configuration methods. Also some of overloads allow to specify export configuration for method parameters. Refer to [this](#method-parameter) section to see how to specify configuration for methods parameters. |
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| AddReference | Allows to specify additional paths or types that will be added as `///<reference ... >` directive to file containing type being configured. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| ExportTo | Specifies file where current type will be exported to. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| OverrideName | Overrides name |
+| DontIncludeToNamespace | Configures exporter dont to export member to corresponding namespace |
+| OverrideNamespace | Configures exporter to export type to specified namespace |
+
+### Enum
+| Method family  | Description |
+|--------------|-------------|
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| AddReference | Allows to specify additional paths or types that will be added as `///<reference ... >` directive to file containing type being configured. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| ExportTo | Specifies file where current type will be exported to. This call only makes sense in case of [[multiple files export|Configuring-multiple-files-export]] |
+| DontIncludeToNamespace | Configures exporter dont to export member to corresponding namespace |
+| OverrideNamespace | Configures exporter to export type to specified namespace |
+| Value | Retrieves configuration builder for particular enumeration value. Consumes enum value itself or string enum value name. |
 
 ## Fluent methods for members
 
-###<a name="MethodExportConfiguration"></a> Method
+### Method
+| Method family  | Description |
+|--------------|-------------|
+| Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| CamelCase | Forces member name to be in camelCase notation |
+| Returns |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
 
-###<a name="PropertyExportConfiguration"></a> Property
+### Property
+| Method family  | Description |
+|--------------|-------------|
+| CamelCase | Forces member name to be in camelCase notation |
+| ForceNullable | Forces property to be a nullable. When set to true then property will be generated as `[property]? : [type]` with forcibly added question mark denoting nullable field |
+| Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| Type |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
 
-###<a name="EnumValueExportConfiguration"></a> Enum value
+### Enum value
+| Method family  | Description |
+|--------------|-------------|
+| OverrideName | Overrides enumeration value name |
+| Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 
-###<a name="ParameterConfigurationBuilder"></a> Method parameter
+
+### Method parameter
+To specify configuration for method parameter you should use `.WithMethod` fluent configuration method for class/interface and specify exported method using lambda expression replacing all parameters with `Ts.Parameter` call. Like this:
+```C#
+public interface IMyInterface
+{
+    void DoSomething(int a, string b);
+}
+
+public static void Configure(ConfigurationBuilder builder)
+{
+    builder.ExportAsInterface<IMyInterface>()
+        .WithMethod(c => 
+            c.DoSomething(
+                Ts.Parameter<int>(conf => conf.OverrideName("blah")), // conf is parameter configuration builder
+                Ts.Parameter<string>()));
+}
+```
+`Reinforced.Typings.Fluent.Ts` class is special dummy class used only for specifying configuration for parameter export
+
+| Method family  | Description |
+|--------------|-------------|
+| Type |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
+| CamelCase | Forces member name to be in camelCase notation |
+| DefaultValue | Sets parameter default value |
+| Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
+| WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
