@@ -219,7 +219,8 @@ public static void Configure(ConfigurationBuilder builder)
     builder.ExportAsInterface<IMyInterface>()
         .WithMethod(c => 
             c.DoSomething(
-                Ts.Parameter<int>(conf => conf.OverrideName("blah")), // conf is parameter configuration builder
+                // conf is parameter configuration builder
+                Ts.Parameter<int>(conf => conf.OverrideName("blah")), 
                 Ts.Parameter<string>()));
 }
 ```
