@@ -68,3 +68,35 @@ Simpliest way to start working with RT is using attribute configuration. Let's t
 ## Attribute configuration
 
 Besides `[TsInterface]` attribute there are others. Avaiable attributes are presented at [[Configuration attributes]] page
+
+## Fluent configuration
+
+There are some cases when attribute configuration is not applicable. E.g. when you trying to export typings for types belonging to another assembly which source code you do not have. In this case fluent configuration may be usable. Let's rewrite example above using fluent configuration:
+
+1. Create static class containing static method that consumes instance of `Reinforced.Typings.Fluent.ConfigurationBuilder` somewhere as follows
+
+    ```C#
+    using Reinforced.Typings.Fluent;
+    
+    namespace YourProjectNamespace {
+        public static class ReinforcedTypingsConfiguration
+        {
+            public static void Configure(ConfigurationBuilder builder)
+            {
+                builder
+                    .ExportAsInterface<OrderViewModel>()
+                    .WithPublicProperties();
+            }
+        }    
+    }
+    ```
+2. Go to [[Reinforced.Typings.settings.xml]] and set there `RtConfigurationMethod` parameter to **full-qualified** name of `Configure` method as follows:
+
+    ```xml
+    ...
+        <RtConfigurationMethod>YourProjectNamespace.ReinforcedTypingsConfiguration.Configure</RtConfigurationMethod>
+    ...
+    ```
+3. Rebuild your project and check project.ts file
+
+You can find out more info about fluent configuration [[on this page|Fluent-configuration]].
