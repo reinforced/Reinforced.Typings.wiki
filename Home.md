@@ -100,3 +100,15 @@ There are some cases when attribute configuration is not applicable. E.g. when y
 3. Rebuild your project and check project.ts file
 
 You can find out more info about fluent configuration [[on this page|Fluent-configuration]].
+
+## Extracting C# XMLDOC to TypeScript JSDOC
+Documentation TODO
+
+## Separating code among several files
+Documentation TODO
+
+## Types resolution features
+Documentation TODO
+
+## Writing custom code generators
+Documentation TODO
