@@ -1,3 +1,8 @@
+* 1.2.2
+ * Visual Studio-friendly warning and error messages
+ * Extracting types information from .exe assemblies
+ * Initialization expression for fields AST
+ * Assembly signing
 * 1.1
  * Introduced AST instead of direct code writing
  * Warning! All previously written code generators should be rewritten!
