@@ -1,3 +1,5 @@
+* 1.2.3
+ * Generic type resolvation improvement
 * 1.2.2
  * Visual Studio-friendly warning and error messages
  * Extracting types information from .exe assemblies
