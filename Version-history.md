@@ -1,3 +1,5 @@
+* 1.2.4
+ * Stack overflow fix
 * 1.2.3
  * Generic type resolvation improvement
 * 1.2.2
