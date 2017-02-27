@@ -65,6 +65,10 @@ Simpliest way to start working with RT is using attribute configuration. Let's t
     }
     ```
 
+## Whoa, I've got error in my TS code, it doesnt build, I cannot generate fresh typings!!!
+
+Calm down, Reinforced.Typings handles this problem. Just go to [[Reinforced.Typings.settings.xml|Reinforced.Typings.settings.xml]] and set `RtBypassTypeScriptCompilation` to `true`. This will make TypeScript build to happen _after_ building C# code (dirty MSBuild hack is used here). Then you can fix your typings export code to produce valid typings. You still will see all TypeScript errors, but be sure - tsc.exe is executed after C# code build. This is kind of killer-feature of Reinforced.Typings. Do not forget to set `RtBypassTypeScriptCompilation` back to `false` as it can produce some problems when publishing your app. 
+
 ## Attribute configuration
 
 Besides `[TsInterface]` attribute there are others. Avaiable attributes are presented at [[Configuration attributes]] page
@@ -101,14 +105,16 @@ There are some cases when attribute configuration is not applicable. E.g. when y
 
 You can find out more info about fluent configuration [[on this page|Fluent-configuration]].
 
+
+
 ## Extracting C# XMLDOC to TypeScript JSDOC
 Check out how to embed JSDOC to your TypeScript files [[here|JSDOC-support]].
 
 ## Separating code among several files
-Documentation TODO
+Reinforced.Typings has amazing abilities for spreading your generated TypeScript code among several files. Please discover them by referring to [[corresponding documentation section|Configuring-multiple-files-export]].
 
 ## Types resolution features
 Check out [[how Reinforced.Typings resolves types|Types-Resolution]] and how can you handle it.
 
 ## Writing custom code generators
-Documentation TODO
+Documentation is under construction. Please refer to [well-documented code sample how to write custom code generators](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators). There Reinforced.Typings is used to generate TypeScript middleware for AngularJS controllers and jQuery Ajax calls.
