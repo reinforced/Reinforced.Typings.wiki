@@ -8,7 +8,7 @@ To export documentation for your types you have to:
    1. Press Ctrl-S or save button on toolbar
       
       Also, default Visual Studio project settings provide XML documentation generation automatically when you switch your solution configuration from "Debug" to "Release".
-2. Set RT's global settings parameter `GenerateDocumentation` to `true`. It can be done either using [[`[TsGlobal]` attribute|Configuration-attributes]] or corresponding [[fluent call inside `.Global`|Fluent-configuration.md]]
+2. Set RT's global settings parameter `GenerateDocumentation` to `true`. It can be done either using [[[TsGlobal] attribute|Configuration-attributes]] or corresponding [[fluent call inside .Global|Fluent-configuration.md]]
 3. Rebuild your project. 
 4. Check your output files
 
