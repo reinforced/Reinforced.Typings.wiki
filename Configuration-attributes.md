@@ -13,6 +13,7 @@ All attributes are located under Reinforced.Typings.Attributes namespace and has
 - [TsIgnore](#TsIgnore)
 - [TsAddTypeReference / TsReference](#TsAddTypeReference)
 - [TsFile](#TsFile)
+
 ## New atributes since 1.3.0 version
 - [TsGlobal](#TsGlobal)
 - [TsDecorator](#TsTsDecorator)
