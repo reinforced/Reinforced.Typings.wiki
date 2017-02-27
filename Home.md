@@ -117,4 +117,4 @@ Reinforced.Typings has amazing abilities for spreading your generated TypeScript
 Check out [[how Reinforced.Typings resolves types|Types-Resolution]] and how can you handle it.
 
 ## Writing custom code generators
-Documentation is under construction. Please refer to [well-documented code sample how to write custom code generators](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators). There Reinforced.Typings is used to generate TypeScript middleware for AngularJS controllers and jQuery Ajax calls.
+Documentation is under construction. Please refer to [well-documented code sample about how to write custom code generators](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators). There Reinforced.Typings is used to generate TypeScript middleware for AngularJS controllers and jQuery Ajax calls.
