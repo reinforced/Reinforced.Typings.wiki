@@ -44,14 +44,16 @@ Please do not care about references in generated files manually. Reinforced.Typi
 
 ## Notes about references
 
-* If you need some specific reference for some exported type, then use `[TsAddTypeReference("path_to_reference.ts")]` above these types to notify Reinforced.Typings to include this `<refernece ...>` to _file, that will contain this type_
-* Also you can use `[TsAddTypeReference(typeof(AnotherExportedType))]` supplying another exported type to it. Use this approach to add reference to file containing `AnotherExportedType` to another file. It can be used if for some reason Reinforced.Typings will not generate reference to proper type
+* If you need some exported type to reference specific file (3rd party library, typings or non-generated source files), then use `[TsAddTypeReference("path_to_file.ts")]` above your type to notify Reinforced.Typings to include this `<refernece ...>` to _file, that will contain this type_ (it is much easier to use than to explain)
+* Also you can use `[TsAddTypeReference(typeof(AnotherExportedType))]` supplying another exported type to it. Use this approach to add reference to file containing `AnotherExportedType` to another file. It can be used if for some reason Reinforced.Typings will not generate reference to proper type. Works exactly as `[TsAddTypeReference]` with string path, but computes path automatically
 * `[TsAddTypeReference]` has "global twin" - `[assembly:TsReference("path_to_reference.ts")]`. You can use this approach to add reference to _each generated file_. E.g. you can reference 3rd party libraries globally using this approach
 * The same functionality is exposed by fluent `.AddReference` methods of `ConfigurationBuilder` and fluent type configuration builders
 
 ## Notes about imports
 
 If you've switched Reinforced.Typings to use modules either by calling `.Global(x=>x.UseModules())` using [[fluent configuration|Fluent-configuration]] or using `[assembly:TsGlobal(UseModules = true, DiscardNamespacesWhenUsingModules = true)]` from [[attribute configuration|Configuration-attributes]] then Reinforced.Typings will generate `import` directives insteaf of `<refernece ...>`. Explicitly added references meanwhile will stay the same.
+
+**Important!** Imports **will not appear at all** in your code until you enable modules usage!
 
 There are several additional ways to operate imports:
 * If you need `[TsAddTypeReference]` functionality, but for imports and in case of using modules - then use `[TsAddTypeImport]`
