@@ -143,12 +143,15 @@ Since varsion 1.3.0 `ConfigurationBuilder` contains `.Global` method that suppli
 | ExportPureTypings | `bool typings = true` | Since `.d.ts` has a slightly different syntax than a regular `.ts` file, RT has that boolean parameter that controls generation mode switch between `.ts`/`.d.ts`. If `typings` set to true, then export will be performed in `.d.ts` manner (only typings, declare module etc). Otherwise, export will be performed in manner of regular `.ts` file  |
 
 ## Core `ConfigurationBuilder` methods
-Besides methods mentioned above `ConfigurationBuilder` has 3 more:
+
+Besides methods mentioned above `ConfigurationBuilder` has 4 more:
+
 ### AddImport
 Specifies `import` directive that will appear in each exported files when [[exporting to multiple files|Configuring-multiple-files-export]].
 This method will not take effect until `.Global(x=>x.UseModules(true))` called.
 
 **Arguments:** 
+
 * `string target`: What is being imported from module. Literally, everything that is placed after `import` keyword and before `from` or `= require(..)`. If ImportTarget is null then side-effect import will be generated.
 * `string from`: Import source is everything that follows after `from` keyword. Please note that you do not have to specify quotes here! **Quotes will be added automatically**
 * `bool isRequire = false`: When true, require-import will be generated like: `import %ImportTarget% = require('%ImportSource%')`
@@ -159,6 +162,7 @@ This method will not take effect until `.Global(x=>x.UseModules(true))` called.
  - `import { Bar2 as bar } from 'Baz'` -> `{ Bar2 as bar }` is target
 
 ### AddReference
+
 Specifies path to file that will be written in `///<reference path="...">` directive that will be placed on top of every generated file (analogue for `[TsReference]` attribute)
 
 Please note that `AddReference` will not stop work even if you are using modules export
@@ -166,11 +170,16 @@ Please note that `AddReference` will not stop work even if you are using modules
 **Arguments:** `string reference`: path for `///<reference ...>` directive being added to each exported file
 
 ### TryLookupDocumentationForAssembly
+
+Tries to find documentation .xml file for specified assembly and take it in account when generating documentaion. See details on [[JSDOC support]] page
+
 **Arguments:**
 * `Assembly assmbly`: Assembly which documentation should be included
 * `string documentationFileName = null`: Override XMLDOC file name if differs (please include .xml extension)
 
-Tries to find documentation .xml file for specified assembly and take it in account when generating documentaion. See details on [[JSDOC support]] page
+### Substitute 
+
+This method is used for handling substitutions. To know how to use it, please refere to [[article about types resolution|Types-Resolution]].
 
 ## Fluent methods for types
 

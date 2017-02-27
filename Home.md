@@ -108,7 +108,7 @@ Check out how to embed JSDOC to your TypeScript files [[here|JSDOC-support]].
 Documentation TODO
 
 ## Types resolution features
-Documentation TODO
+Check out [[how Reinforced.Typings resolves types|Types-Resolution]] and how can you handle it.
 
 ## Writing custom code generators
 Documentation TODO
