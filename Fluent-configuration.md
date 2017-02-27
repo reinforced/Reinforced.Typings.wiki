@@ -179,7 +179,7 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 
 ### Substitute 
 
-This method is used for handling substitutions. To know how to use it, please refere to [[article about types resolution|Types-Resolution]].
+This method is used for handling substitutions. To know how to use it, please refer to [[article about types resolution|Types-Resolution]].
 
 ## Fluent methods for types
 

@@ -70,7 +70,7 @@ This configuration will strictly resolve `System.Guid` type to `string` wherever
         .WithPublicProperties();
 ```
 
-This consifuration will strictly resolve `System.DateTime` to `Date` TypeScript type, but only within of `MyType` exporting. In other words, it _will not_ touch `DateTime`s in other exported classes leaving them `any`.
+This configuration will strictly resolve `System.DateTime` to `Date` TypeScript type, but only within of `MyType` exporting. In other words, it _will not_ touch `DateTime`s in other exported classes leaving them `any`.
 
 You also can use other types from namespace `Reinforced.Typings.Ast.TypeNames` derived from `RtTypeName` (`RtDelegateType`,`RtArrayType`, `RtDictionaryType`,`RtTuple`). Please refer to XMLDOC for these types to properly instantiate them.
 
