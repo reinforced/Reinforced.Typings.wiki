@@ -102,7 +102,7 @@ There are some cases when attribute configuration is not applicable. E.g. when y
 You can find out more info about fluent configuration [[on this page|Fluent-configuration]].
 
 ## Extracting C# XMLDOC to TypeScript JSDOC
-Documentation TODO
+Check out how to embed JSDOC to your TypeScript files [[here|JSDOC-support]].
 
 ## Separating code among several files
 Documentation TODO

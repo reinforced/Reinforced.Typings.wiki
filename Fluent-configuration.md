@@ -5,7 +5,8 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
 ## Table of contents
 -   [Starting with fluent configuration](#starting-with-fluent-configuration)
 -   [Configuration builder methods - single and plural](#configuration-builder-methods---single-and-plural)
--   [Additional `ConfigurationBuilder` methods](#additional-configurationbuilder-methods)
+-   [Global configuration builder](#global-configuration-builder)
+-   [Additional `ConfigurationBuilder` methods](#core-configurationbuilder-methods)
 -   [Fluent methods for types](#fluent-methods-for-types)
     -   [Interface](#interface)
     -   [Class](#class)
@@ -127,12 +128,41 @@ public static void Configure(ConfigurationBuilder builder)
 ```
 Classes, interfaces and enums are exported differently. For further information see which fluent methods present for [interfaces](#interface), [classes](#class) and [enums](#enum).
 
-## Additional `ConfigurationBuilder` methods
-Besides methods mentioned above `ConfigurationBuilder` has 2 more:
-### AddReference
-**Arguments:** `string reference`: path for `///<reference ...>` directive being added to each exported file
+## Global configuration builder
+Since varsion 1.3.0 `ConfigurationBuilder` contains `.Global` method that supplies configuration action for global configuration builder. Basically it contains all the same parameters as [[`TsGlobal` attribute|Configuration-attributes]] but optimized for fluent usage. Basic usage is: `builder.Global(x=>x.DontWriteWarningComment())`. Global configuration builder contains following methods:
+| Method | Parameters | Description |
+|---------------|------|---------------|-------------|
+| DontWriteWarningComment | `bool dontWrite = true` | Disables writing of "auto-generated warning" comment to each generated file. It meant the comment like `// This code was generated blah blah blah...`. '`true`' (default) will disable this comment. `false` will restore it back. |
+| RootNamespace | `string ns` | Specifies your app's root namespace. Useful in case of using `RtDivideTypesAmongFiles`. It is needed to make Reinforced.Typings do not create redundant directories under `RtTargetDirectory` since there is no way to determine root namespace programmatically. |
+| CamelCaseForMethods | `bool cameCase = true` | When true, forces Reinforced.Typings to generate METHODS names in "camelCase" instead of .NET-common "PascalCase" |
+| CamelCaseForProperties | `bool cameCase = true` | When true, forces Reinforced.Typings to generate PROPERTIES names in "camelCase" instead of .NET-common "PascalCase" |
+| GenerateDocumentation | `bool generate = true` | This setting controls JSDOC generation for your exported TypeScript from .NET XMLDOC. Check out how to use JSDOC generation [[here|JSDOC-support]] |
+| TabSymbol | `string symbol` | Specifies symbol used for tabulation. By default tabulation symbol - '\t' is used. |
+| UseModules | `bool useModules = true` <br> ` bool discardNamespaces = true` | Switches RT to using TS modules system (--module tsc.exe parameter) with types exports/imports. `import` directives will not appear in your export results until you set this `useModules` parameter to `true`. For more flexibility, 2nd related parameter - `discardNamespaces` is also moved to this method. When it is `true` then RT will _totally_ ignore all namespaces when exporting. This parameter does not work without `useModules` parameter  |
+| ExportPureTypings | `bool typings = true` | Since `.d.ts` has a slightly different syntax than a regular `.ts` file, RT has that boolean parameter that controls generation mode switch between `.ts`/`.d.ts`. If `typings` set to true, then export will be performed in `.d.ts` manner (only typings, declare module etc). Otherwise, export will be performed in manner of regular `.ts` file  |
 
-Path to file that will be written in `///<reference path="...">` directive that will be placed on top of every generated file (analogue for `[TsReference]` attribute)
+## Core `ConfigurationBuilder` methods
+Besides methods mentioned above `ConfigurationBuilder` has 3 more:
+### AddImport
+Specifies `import` directive that will appear in each exported files when [[exporting to multiple files|Configuring-multiple-files-export]].
+This method will not take effect until `.Global(x=>x.UseModules(true))` called.
+
+**Arguments:** 
+* `string target`: What is being imported from module. Literally, everything that is placed after `import` keyword and before `from` or `= require(..)`. If ImportTarget is null then side-effect import will be generated.
+* `string from`: Import source is everything that follows after `from` keyword. Please note that you do not have to specify quotes here! **Quotes will be added automatically**
+* `bool isRequire = false`: When true, require-import will be generated like: `import %ImportTarget% = require('%ImportSource%')`
+
+ Examples of `target` parameter: 
+ - `import * as shape from './Shapes'` -> `* as shape` is target
+ - `import { Foo } from 'Bar'` -> `{ Foo }` is target
+ - `import { Bar2 as bar } from 'Baz'` -> `{ Bar2 as bar }` is target
+
+### AddReference
+Specifies path to file that will be written in `///<reference path="...">` directive that will be placed on top of every generated file (analogue for `[TsReference]` attribute)
+
+Please note that `AddReference` will not stop work even if you are using modules export
+
+**Arguments:** `string reference`: path for `///<reference ...>` directive being added to each exported file
 
 ### TryLookupDocumentationForAssembly
 **Arguments:**
@@ -155,6 +185,7 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 | DontIncludeToNamespace | Configures exporter dont to export type to corresponding namespace |
 | OverrideNamespace | Configures exporter to export type to specified namespace |
 | AutoI | Forces exporter to add I letter as interface prefix. |
+| **Order** | Defines order this class member will be exported in. Greater order means that interface will be placed placed lower in resulting file |
 
 
 ### Class
@@ -169,6 +200,8 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 | OverrideName | Overrides name |
 | DontIncludeToNamespace | Configures exporter dont to export member to corresponding namespace |
 | OverrideNamespace | Configures exporter to export type to specified namespace |
+| **Order** | Defines order this class member will be exported in. Greater order means that class will be placed placed lower in resulting file |
+| **Decorator** | Defines decorator to be applied to class. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ### Enum
 | Method family  | Description |
@@ -179,6 +212,8 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 | DontIncludeToNamespace | Configures exporter dont to export member to corresponding namespace |
 | OverrideNamespace | Configures exporter to export type to specified namespace |
 | Value | Retrieves configuration builder for particular enumeration value. Consumes enum value itself or string enum value name. |
+| **Order** | Defines order this class member will be exported in. Greater order means that enum will be placed placed lower in resulting file |
+| **Decorator** | Defines decorator to be applied to enumeration. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ## Fluent methods for members
 
@@ -189,6 +224,9 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
 | CamelCase | Forces member name to be in camelCase notation |
 | Returns |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
+| **Order** | Defines order this class member will be exported in. Greater order means that method will be placed placed lower in resulting file |
+| **Implement** | Defines inline function code to be converted to RtRaw and used as function body |
+| **Decorator** | Defines decorator to be applied to method. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ### Property
 | Method family  | Description |
@@ -198,6 +236,8 @@ Tries to find documentation .xml file for specified assembly and take it in acco
 | Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
 | Type |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
+| **Order** | Defines order this class member will be exported in. Greater order means that property will be placed placed lower in resulting file |
+| **Decorator** | Defines decorator to be applied to property. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ### Enum value
 | Method family  | Description |
@@ -233,3 +273,4 @@ public static void Configure(ConfigurationBuilder builder)
 | DefaultValue | Sets parameter default value |
 | Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
+| **Decorator** | Defines decorator to be applied to parameter. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
