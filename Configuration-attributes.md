@@ -16,7 +16,7 @@ All attributes are located under Reinforced.Typings.Attributes namespace and has
 
 ## New atributes since 1.3.0 version
 - [TsGlobal](#TsGlobal)
-- [TsDecorator](#TsTsDecorator)
+- [TsDecorator](#TsDecorator)
 - [TsAddTypeImport / TsImport](#TsAddTypeImport)
 
 ## <a name="TsGlobal"></a> TsGlobal (_not required_)
