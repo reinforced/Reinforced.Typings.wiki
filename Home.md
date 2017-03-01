@@ -117,4 +117,4 @@ Reinforced.Typings has amazing abilities for spreading your generated TypeScript
 Check out [[how Reinforced.Typings resolves types|Types-Resolution]] and how can you handle it.
 
 ## Writing custom code generators
-Documentation is under construction. Please refer to [well-documented code sample about how to write custom code generators](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators). There Reinforced.Typings is used to generate TypeScript middleware for AngularJS controllers and jQuery Ajax calls.
+Due to technical reasons, documentation for code generators is located within sample code. If you want to know how to automatically generate AngularJS middleware from your C# classes with Reinforced.Typings then please check out [sample](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators) ([.zip download](https://github.com/reinforced/Reinforced.Typings/releases/download/v1.3.0/Samples.zip)), open with VisualStudio and run. Index page will show detailed instructions both for AngularJS and jQuery.
