@@ -67,7 +67,7 @@ Simpliest way to start working with RT is using attribute configuration. Let's t
 
 ## Whoa, I've got error in my TS code, it doesnt build, I cannot generate fresh typings!!!
 
-Calm down, Reinforced.Typings handles this problem. Just go to [[Reinforced.Typings.settings.xml|Reinforced.Typings.settings.xml]] and set `RtBypassTypeScriptCompilation` to `true`. This will make TypeScript build to happen _after_ building C# code (dirty MSBuild hack is used here). Then you can fix your typings export code to produce valid typings. You still will see all TypeScript errors, but be sure - tsc.exe is executed after C# code build. This is kind of killer-feature of Reinforced.Typings. Do not forget to set `RtBypassTypeScriptCompilation` back to `false` as it can produce some problems when publishing your app. 
+Calm down, Reinforced.Typings handles this problem. Just go to [[Reinforced.Typings.settings.xml|Reinforced.Typings.settings.xml]] and set `RtBypassTypeScriptCompilation` to `true`. This will disable TypeScript build when you rebuild your project C# code (dirty MSBuild hack is used here). Then you can fix your typings export code to produce valid typings. This is kind of killer-feature of Reinforced.Typings. Do not forget to set `RtBypassTypeScriptCompilation` back to `false` to restore TypeScript compilation during project build. 
 
 ## Attribute configuration
 
