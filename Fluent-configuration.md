@@ -132,7 +132,7 @@ Classes, interfaces and enums are exported differently. For further information 
 Since varsion 1.3.0 `ConfigurationBuilder` contains `.Global` method that supplies configuration action for global configuration builder. Basically it contains all the same parameters as [[`TsGlobal` attribute|Configuration-attributes]] but optimized for fluent usage. Basic usage is: `builder.Global(x=>x.DontWriteWarningComment())`. Global configuration builder contains following methods:
 
 | Method | Parameters | Description |
-|---------------|------|---------------|-------------|
+|--------|------------|-------------|
 | DontWriteWarningComment | `bool dontWrite = true` | Disables writing of "auto-generated warning" comment to each generated file. It meant the comment like `// This code was generated blah blah blah...`. '`true`' (default) will disable this comment. `false` will restore it back. |
 | RootNamespace | `string ns` | Specifies your app's root namespace. Useful in case of using `RtDivideTypesAmongFiles`. It is needed to make Reinforced.Typings do not create redundant directories under `RtTargetDirectory` since there is no way to determine root namespace programmatically. |
 | CamelCaseForMethods | `bool cameCase = true` | When true, forces Reinforced.Typings to generate METHODS names in "camelCase" instead of .NET-common "PascalCase" |
