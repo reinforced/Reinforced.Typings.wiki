@@ -183,6 +183,14 @@ This method is used for handling substitutions. To know how to use it, please re
 
 ## Fluent methods for types
 
+**Tip**: since version 1.3.1 you can use `Type` property of fluent configurator to configure exporting depending on type:
+
+```csharp
+s.ExportAsInterfaces(..., c => c.OverrideName("_" + c.Type.Name));
+```
+
+will add prefix "_" to all exported types' names. Use it if you want to retrieve type name or other paramters from attribute.
+
 ### Interface
 | Methods family  | Description |
 |--------------|-------------|
@@ -226,6 +234,14 @@ This method is used for handling substitutions. To know how to use it, please re
 | **Decorator** | Defines decorator to be applied to enumeration. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ## Fluent methods for members
+
+**Tip**: since version 1.3.1 you can use `Member` property of fluent configurator to configure exporting depending on type member:
+
+```csharp
+s.ExportAsInterfaces(..., c => c.WithPublicProperties(x => x.OverrideName("_" + x.Member.Name)));
+```
+
+will add prefix "_" to all public exported properties' names of specified types. Use it if you want to retrieve property name or other paremters from attribute.
 
 ### Method
 | Method family  | Description |
