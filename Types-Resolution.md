@@ -74,4 +74,42 @@ This configuration will strictly resolve `System.DateTime` to `Date` TypeScript 
 
 You also can use other types from namespace `Reinforced.Typings.Ast.TypeNames` derived from `RtTypeName` (`RtDelegateType`,`RtArrayType`, `RtDictionaryType`,`RtTuple`). Please refer to XMLDOC for these types to properly instantiate them.
 
+## Inline Type Inferers
+
+There is also ability to override type inferer for particular property/field/method/parameter using inline type inferer. Use ```.InferType``` method that is available within property/field/method/parameter configuration. ```.InferType``` method presents in 4 variations. All variations have exactly one and only parameter - delegate that:
+
+- Consuming source member (```MemberInfo```/```ParameterInfo```/```MethoInfo```) and returns ```string```. Result will be converted to simple type name
+- - ...the same, but returning RtTypeName
+- Consuming source member as 1st parameter and ```TypeInferer``` as 2nd parameter, returns ```string```. Result will be converted to simple type name. Use 2nd parameter (type inferer) to convert ```Type``` objects to ```RtTypeName```
+- - ... the same, but returning RtTypeName
+
+Examples:
+
+```C#
+// results MyProperty : Observable<number>
+builder.ExportAsInterface<MyType>()
+    .WithProperty(x => x.MyProperty, x => x.InferType(_ => "Observable<string>"));
+    
+// the same, but in other words    
+builder.ExportAsInterface<MyType>()
+    .WithProperty(x => x.MyProperty, x => 
+            new RtSimpleTypeName("Observable", new RtSimpleTypeName("string"))); 
+            
+// Wraps all public properties with Observable<>            
+builder.ExportAsInterface<MyType>()    
+    .WithPublicProperties(x => x.InferType(
+            (m, t) => new RtSimpleTypeName("Observable", t.ResolveTypeName(((PropertyInfo)m).PropertyType))
+        )
+    );
+    
+// Wraps method parameter and return type with Observable<>
+builder
+    .WithMethod(x => x.SomeMethod3(
+            Ts.Parameter<int>(t => t.InferType(
+                    (m, r) => new RtSimpleTypeName("Observable", r.ResolveTypeName(m.ParameterType)))
+                    )
+               ),
+               x => x.InferType((m, r) => new RtSimpleTypeName("Observable", r.ResolveTypeName(m.ReturnType)))
+    );
+```
 
