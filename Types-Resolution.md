@@ -74,6 +74,8 @@ This configuration will strictly resolve `System.DateTime` to `Date` TypeScript 
 
 You also can use other types from namespace `Reinforced.Typings.Ast.TypeNames` derived from `RtTypeName` (`RtDelegateType`,`RtArrayType`, `RtDictionaryType`,`RtTuple`). Please refer to XMLDOC for these types to properly instantiate them.
 
+[Related test](https://github.com/reinforced/Reinforced.Typings/blob/master/Reinforced.Typings.Tests/SpecificCases/SpecificTestCases.CrozinSubstitutions.cs)
+
 ## Inline Type Inferers 
 
 _(since version 1.3.2)_
