@@ -1,4 +1,8 @@
-
+* 1.3.2
+  * Fixed large references error
+  * ForceNullable now is nullable (can be disabled or enabled for some properties)
+  * Added inline type inferers
+  * .exe references checking
 * 1.3.0
   * Modules support
   * Inline implementations
