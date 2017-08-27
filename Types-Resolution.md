@@ -81,9 +81,9 @@ _(since version 1.3.2)_
 There is also ability to override type inferer for particular property/field/method/parameter using inline type inferer. Use ```.InferType``` method that is available within property/field/method/parameter configuration. ```.InferType``` method presents in 4 variations. All variations have exactly one and only parameter - delegate that:
 
 - Consuming source member (```MemberInfo```/```ParameterInfo```/```MethoInfo```) and returns ```string```. Result will be converted to simple type name
- - ...the same, but returning RtTypeName
+  - ...the same, but returning RtTypeName
 - Consuming source member as 1st parameter and ```TypeInferer``` as 2nd parameter, returns ```string```. Result will be converted to simple type name. Use 2nd parameter (type inferer) to convert ```Type``` objects to ```RtTypeName```
- - ... the same, but returning RtTypeName
+  - ... the same, but returning RtTypeName
 
 Examples:
 
