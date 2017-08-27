@@ -74,8 +74,9 @@ This configuration will strictly resolve `System.DateTime` to `Date` TypeScript 
 
 You also can use other types from namespace `Reinforced.Typings.Ast.TypeNames` derived from `RtTypeName` (`RtDelegateType`,`RtArrayType`, `RtDictionaryType`,`RtTuple`). Please refer to XMLDOC for these types to properly instantiate them.
 
-## Inline Type Inferers
+## Inline Type Inferers 
 
+_(since version 1.3.2)_
 There is also ability to override type inferer for particular property/field/method/parameter using inline type inferer. Use ```.InferType``` method that is available within property/field/method/parameter configuration. ```.InferType``` method presents in 4 variations. All variations have exactly one and only parameter - delegate that:
 
 - Consuming source member (```MemberInfo```/```ParameterInfo```/```MethoInfo```) and returns ```string```. Result will be converted to simple type name
