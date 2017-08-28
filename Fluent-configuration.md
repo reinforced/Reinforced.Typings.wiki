@@ -231,6 +231,7 @@ will add prefix "_" to all exported types' names. Use it if you want to retrieve
 | OverrideNamespace | Configures exporter to export type to specified namespace |
 | Value | Retrieves configuration builder for particular enumeration value. Consumes enum value itself or string enum value name. |
 | **Order** | Defines order this class member will be exported in. Greater order means that enum will be placed placed lower in resulting file |
+| **Const** | Turns ```enum``` to ```const enum``` (TS 2.4.2) |
 | **Decorator** | Defines decorator to be applied to enumeration. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ## Fluent methods for members
