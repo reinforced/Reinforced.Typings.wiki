@@ -1,3 +1,5 @@
+* 1.3.4
+  * .targets file was accidentally removed from package
 * 1.3.3
   * Fixed pathes resolution error
   * Added const enums
