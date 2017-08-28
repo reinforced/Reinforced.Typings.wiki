@@ -1,8 +1,14 @@
+* 1.3.3
+  * Fixed pathes resolution error
+  * Added const enums
 * 1.3.2
   * Fixed large references error
   * ForceNullable now is nullable (can be disabled or enabled for some properties)
   * Added inline type inferers
   * .exe references checking
+* 1.3.1
+  * Documentation construction bugfix 
+  * Member field to fluent configurators
 * 1.3.0
   * Modules support
   * Inline implementations
