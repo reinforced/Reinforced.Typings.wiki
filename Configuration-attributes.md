@@ -134,6 +134,7 @@ Properties:
 | IncludeNamespace | bool | true | If `true` then exported member will be placed to corresponding `module`. Otherwise will be left in root namespace |
 | Name | string | null | Overrides name |
 | Namespace | string | null | Overrides interface namespace (module) |
+| **IsConst** | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
 | **Order** | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
 [Back to TOC](#_toc)
 
