@@ -35,7 +35,7 @@ Properties:
 | RootNamespace | string | empty | Specifies your app's root namespace. Useful in case of using `RtDivideTypesAmongFiles`. It is needed to make Reinforced.Typings do not create redundant directories under `RtTargetDirectory` since there is no way to determine root namespace programmatically. |
 | CamelCaseForMethods | bool | false | When true, forces Reinforced.Typings to generate METHODS names in "camelCase" instead of .NET-common "PascalCase" |
 | CamelCaseForProperties | bool | false | When true, forces Reinforced.Typings to generate PROPERTIES names in "camelCase" instead of .NET-common "PascalCase" |
-| GenerateDocumentation | bool | false | This setting controls JSDOC generation for your exported TypeScript from .NET XMLDOC. Check out how to use JSDOC generation [[here|JSDOC-support]] |
+| GenerateDocumentation | bool | false | This setting controls JSDOC generation for your exported TypeScript from .NET XMLDOC. Check out how to use JSDOC generation [here](/reinforced/Reinforced.Typings/wiki/JSDOC-support) |
 | TabSymbol | string | '\t' | Specifies symbol used for tabulation. By default tabulation symbol - '\t' is used. |
 | UseModules | bool | false | Switches RT to using TS modules system (--module tsc.exe parameter) with types exports/imports. `import` directives will not appear in your export results until you swith this parameter to `true` |
 | DiscardNamespacesWhenUsingModules | bool | false | When true, RT will _totally_ ignore all namespaces when exporting. This parameter does not work without **UseModules** parameter  |
