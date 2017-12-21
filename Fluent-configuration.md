@@ -204,7 +204,7 @@ will add prefix "_" to all exported types' names. Use it if you want to retrieve
 | OverrideNamespace | Configures exporter to export type to specified namespace |
 | AutoI | Forces exporter to add I letter as interface prefix. |
 | Order | Defines order this class member will be exported in. Greater order means that interface will be placed placed lower in resulting file |
-| FlatternHierarchy | Tells RT to "flattern" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated. You can specify "flattern limiter" type as 2nd parameter. When RT reaches limiter type processing class hierarchy - it will stop and not propagate limiter's members to exported class along with all that lies below. By default "flattern limiter" is ```typeof(object)``` |
+| FlattenHierarchy | Tells RT to "flatten" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated. You can specify "flatten limiter" type as 2nd parameter. When RT reaches limiter type processing class hierarchy - it will stop and not propagate limiter's members to exported class along with all that lies below. By default "flatten limiter" is ```typeof(object)``` |
 
 
 ### Class
@@ -221,7 +221,7 @@ will add prefix "_" to all exported types' names. Use it if you want to retrieve
 | OverrideNamespace | Configures exporter to export type to specified namespace |
 | Order | Defines order this class member will be exported in. Greater order means that class will be placed placed lower in resulting file |
 | Decorator | Defines decorator to be applied to class. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
-| FlatternHierarchy | Tells RT to "flattern" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated. You can specify "flattern limiter" type as 2nd parameter. When RT reaches limiter type processing class hierarchy - it will stop and not propagate limiter's members to exported class along with all that lies below. By default "flattern limiter" is ```typeof(object)``` |
+| FlattenHierarchy | Tells RT to "flatten" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated. You can specify "flatten limiter" type as 2nd parameter. When RT reaches limiter type processing class hierarchy - it will stop and not propagate limiter's members to exported class along with all that lies below. By default "flatten limiter" is ```typeof(object)``` |
 
 ### Enum
 | Method family  | Description |

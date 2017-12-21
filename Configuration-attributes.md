@@ -61,8 +61,8 @@ Properties:
 | Name | string | null | Overrides name |
 | Namespace | string | null | Overrides namespace (`module`) |
 | Order | double | 0 | Defines order this interface will be exported in. Greater order means that interface will be placed placed lower in resulting file |
-| FlatternHierarchy | bool | false | Tells RT to "flattern" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated |
-| FlatternLimiter | Type | ```typeof(object)``` | Limits flattering by disallowing to export members "lower" than flattern limiter class |
+| FlattenHierarchy | bool | false | Tells RT to "flatten" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated |
+| FlattenLimiter | Type | ```typeof(object)``` | Limits flattering by disallowing to export members "lower" than flatten limiter class |
 [Back to TOC](#_toc)
 
 ## <a name="TsClass"></a> TsClass (_required_)
@@ -84,8 +84,8 @@ Properties:
 | Namespace | string | null | Overrides namespace (`module`) |
 | DefaultMethodCodeGenerator | Type | null | Specifies code generator for each class method (see Code generation part for details) |
 | Order | double | 0 | Defines order this class will be exported in. Greater order means that class will be placed lower in resulting file |
-| FlatternHierarchy | bool | false | Tells RT to "flattern" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated |
-| FlatternLimiter | Type | ```typeof(object)``` | Limits flattering by disallowing to export members "lower" than flattern limiter class |
+| FlattenHierarchy | bool | false | Tells RT to "flatten" class/interface hierarchy. All methods/properties from base classes will be brought to TS interface itself, ```extends``` clause will be eliminated |
+| FlattenLimiter | Type | ```typeof(object)``` | Limits flattering by disallowing to export members "lower" than flatten limiter class |
 [Back to TOC](#_toc)
 
 ## <a name="TsProperty"></a> TsProperty (_not required_)
