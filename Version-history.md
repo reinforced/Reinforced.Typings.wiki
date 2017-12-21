@@ -1,3 +1,5 @@
+* 1.4.3
+  * Hierarchy flattering
 * 1.3.5
   * References resolution error fix
 * 1.3.4
