@@ -1,29 +1,46 @@
-* 1.4.3
-  * Hierarchy flattering
-* 1.3.5
+* 1.4.5
+    * Assembly signed
+* 1.4.4
+    * See fluent ```.FlattenHierarchy``` method in [documentation](https://github.com/reinforced/Reinforced.Typings/wiki/Fluent-configuration#fluent-methods-for-types) (below the table) as well as [corresponding](https://github.com/reinforced/Reinforced.Typings/blob/master/Reinforced.Typings.Tests/SpecificCases/SpecificTestCases.HierarchyFlattening.cs) [tests](https://github.com/reinforced/Reinforced.Typings/blob/master/Reinforced.Typings.Tests/SpecificCases/SpecificTestCases.HierarchyFlattening2.cs)
+* 1.4.2
+    * Additional assemblies resolvation fix
+    * Explicitly overriden names are no more subjects of casing change
+* 1.4.1
+    * Fixed conflicts between ```[TsProperty/Function/Value]``` and corresponding fluent configuration
+* 1.4.0
+    * .NET Core support. .NET Standard >= 1.5 is also supported now
+    * ```TargetInvokationException``` during build is now being revealed to InnerException
+    * (internal) profiles instead of rtcli parmeters
+* 1.3.7
+   Features:
+     * [Inline type inferers](https://github.com/reinforced/Reinforced.Typings/wiki/Types-Resolution#inline-type-inferers)
+     * ```ForceNullable``` can also be used to disable property nullability
+     * Const enums
   * References resolution error fix
-* 1.3.4
   * .targets file was accidentally removed from package
-* 1.3.3
   * Fixed pathes resolution error
-  * Added const enums
-* 1.3.2
   * Fixed large references error
   * ForceNullable now is nullable (can be disabled or enabled for some properties)
   * Added inline type inferers
   * .exe references checking
-* 1.3.1
   * Documentation construction bugfix 
   * Member field to fluent configurators
 * 1.3.0
-  * Modules support
-  * Inline implementations
-  * Substitutions
-  * TS tuples
-  * Types and members reordering
-  * Global parameters
-  * Improved generics support
-  * Bugfixes
+    Migration tips:
+     * Some of parameters are moved from [[Reinforced.Typings.settings.xml]] to [[[TsGlobal] attribute|Configuration-attributes]] and [[.Global fluent call|Fluent-configuration#global-configuration-builder]]. Please check out corresponding documentation pages to find out what has been changed
+     * `RtTypeName` and other types ASTs has been moved to `Reinforced.Typings.Ast.TypeNames` namespace. Be aware of updating your usings
+     
+     Features:
+     * Modules support 
+     * Inline implementations 
+     * Substitutions 
+     * TS tuples 
+     * Types and members reordering 
+     * Global parameters 
+     * Improved generics support 
+     * Bugfixes
+     * Updated documentation
+     * Updated generators sample. Now documentation regarding using code generators is located in the [corresponding example](https://github.com/reinforced/Reinforced.Typings/tree/master/Samples/Difficult/Reinforced.Typings.Samples.Difficult.CodeGenerators). Please refer to it to find out how to use code generators
 * 1.2.4
   * Stack overflow fix
 * 1.2.3
