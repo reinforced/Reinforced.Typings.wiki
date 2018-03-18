@@ -2,6 +2,7 @@
     * Hierarchy flattening fix
     * Automatic constant properties
     * Property initializer evaluators
+    * Generic substitutions
 * 1.4.6
     * FQN bug fix (reported by @vmandic)
     * correct ReflectionTypeLoadException handling
