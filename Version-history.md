@@ -1,3 +1,10 @@
+* 1.4.7
+    * Hierarchy flattening fix
+    * Automatic constant properties
+    * Property initializer evaluators
+* 1.4.6
+    * FQN bug fix (reported by @vmandic)
+    * correct ReflectionTypeLoadException handling
 * 1.4.5
     * Assembly signed
 * 1.4.4
