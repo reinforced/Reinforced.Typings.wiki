@@ -1,3 +1,7 @@
+* 1.4.8
+    * Major refactoring (blueprints)
+    * Improved performance little bit
+    * Improved hierarchy flattening
 * 1.4.7
     * Hierarchy flattening fix
     * Automatic constant properties
