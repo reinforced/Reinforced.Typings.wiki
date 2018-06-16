@@ -103,7 +103,7 @@ Properties:
 | Name | string | null | Overrides name |
 | ForceNullable | bool | false | Forces property to be nullable. E.g. `field:boolean` becomes `field?:boolean` when you specify `[TsProperty(ForceNullable = true)]` in attribute configuration |
 | ShouldBeCamelCased | bool | false | When `true` then member name will be automatically converted to `camelCase` |
-| **Order** | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
+| Order | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
 [Back to TOC](#_toc)
 
 ## <a name="TsFunction"></a> TsFunction (_not required_)
@@ -120,8 +120,8 @@ Properties:
 | StrongType | Type | null | Similar to `Type`, but you can specify .NET type using typeof. It is useful e.g. for delegates. |
 | Name | string | null | Overrides name |
 | ShouldBeCamelCased | bool | false | When `true` then member name will be automatically converted to `camelCase` |
-| **Order** | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
-| **Implementation** | string | empty | Inline function code to be converted to RtRaw and used as function body |
+| Order | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
+| Implementation | string | empty | Inline function code to be converted to RtRaw and used as function body |
 
 [Back to TOC](#_toc)
 
