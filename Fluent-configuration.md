@@ -234,6 +234,7 @@ will add prefix "_" to all exported types' names. Use it if you want to retrieve
 | Value | Retrieves configuration builder for particular enumeration value. Consumes enum value itself or string enum value name. |
 | Order | Defines order this class member will be exported in. Greater order means that enum will be placed placed lower in resulting file |
 | Const | Turns ```enum``` to ```const enum``` (TS 2.4.2) |
+| UseString | Makes enum to use string initializer for its values (TypeScript 2.4) |
 | Decorator | Defines decorator to be applied to enumeration. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ## Fluent methods for members
@@ -253,9 +254,9 @@ will add prefix "_" to all public exported properties' names of specified types.
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
 | CamelCase | Forces member name to be in camelCase notation |
 | Returns |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
-| **Order** | Defines order this class member will be exported in. Greater order means that method will be placed placed lower in resulting file |
-| **Implement** | Defines inline function code to be converted to RtRaw and used as function body |
-| **Decorator** | Defines decorator to be applied to method. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
+| Order | Defines order this class member will be exported in. Greater order means that method will be placed placed lower in resulting file |
+| Implement | Defines inline function code to be converted to RtRaw and used as function body |
+| Decorator | Defines decorator to be applied to method. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ### Property
 | Method family  | Description |
@@ -265,13 +266,14 @@ will add prefix "_" to all public exported properties' names of specified types.
 | Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
 | Type |  Overrides member type name on export with textual string. Beware of using this setting because specified type may not present in your TypeScript code and this may lead to TypeScript compilation errors |
-| **Order** | Defines order this class member will be exported in. Greater order means that property will be placed placed lower in resulting file |
-| **Decorator** | Defines decorator to be applied to property. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
+| Order | Defines order this class member will be exported in. Greater order means that property will be placed placed lower in resulting file |
+| Decorator | Defines decorator to be applied to property. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
 
 ### Enum value
 | Method family  | Description |
 |--------------|-------------|
 | OverrideName | Overrides enumeration value name |
+| Initializer | Overrides enumeration value's string initializer. Works only if usage of string initializers enabled either with ```[TsEnum]``` attribute or fluent configuration. Please escape quotes manually. |
 | Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 
 
@@ -302,4 +304,4 @@ public static void Configure(ConfigurationBuilder builder)
 | DefaultValue | Sets parameter default value |
 | Ignore | Ignores specified members during exporting. Ignored members won't appear in resulting typing. |
 | WithCodeGenerator | Allows to specify ITsCodeGenerator that should be used to export this member. For more details please refer to [[Custom code generators]] page |
-| **Decorator** | Defines decorator to be applied to parameter. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
+| Decorator | Defines decorator to be applied to parameter. First parameters specifies decorator text (everything that must follow after `@`), second parameter defines order that this decorator must be applied in |
