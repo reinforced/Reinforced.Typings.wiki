@@ -138,8 +138,10 @@ Properties:
 | IncludeNamespace | bool | true | If `true` then exported member will be placed to corresponding `module`. Otherwise will be left in root namespace |
 | Name | string | null | Overrides name |
 | Namespace | string | null | Overrides interface namespace (module) |
-| **IsConst** | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
-| **Order** | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
+| IsConst | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
+| Order | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
+| UseString | boolean | false | Gets or sets whetner enum fields must be exported with string initializers (TypeScript 2.4) |
+
 [Back to TOC](#_toc)
 
 ## <a name="TsValue"></a> TsValue (_not required_)
@@ -152,6 +154,8 @@ Properties:
 | Property name | Type | Default | Description |
 |---------------|------|---------------|-------------|
 | Name | string | null | Overrides name |
+| Initializer | string | null | Overrides enum value's string initializer. Works only usage of string initializers either with ```[TsEnum]``` attribute or fluent configuration. Please escape quotes manually. |
+
 [Back to TOC](#_toc)
 
 ## <a name="TsParameter"></a> TsParameter (_not required_)
