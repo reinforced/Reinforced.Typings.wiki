@@ -1,3 +1,6 @@
+*
+    * Enum string initializers
+    * .NET Core 2.1 bugfix
 * 1.4.8
     * Major refactoring (blueprints)
     * Improved performance little bit
