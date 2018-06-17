@@ -1,4 +1,4 @@
-*
+* 1.4.94
     * Enum string initializers
     * .NET Core 2.1 bugfix
 * 1.4.8
