@@ -36,7 +36,7 @@ Simpliest way to start working with RT is using attribute configuration. Let's t
         public string Address { get; set; }
     }
     ```
-2. Specify using for `Reinforced.Typings.Attributes` namespace and place `[TsInterface]` attribute above your class
+2. Add using for `Reinforced.Typings.Attributes` namespace and place `[TsInterface]` attribute above your class
 
     ```C#
     using Reinforced.Typings.Attributes; // !
