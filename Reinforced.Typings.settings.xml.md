@@ -15,10 +15,6 @@ Default Reinforced.Typings.settings.xml file is located [here](https://github.co
 - [RtDisable](#RtDisable)
 - [RtForceTargetFramework](#RtForceTargetFramework)
 
-## Important!
-
-Since version 1.3.0 part of properties from Reinforced.Typings.settings.xml has been moved to [[TsGlobal attribute|Configuration-attributes]] and [[fluent .Global call|Fluent-configuration]]. **Please do not forget to update your code according to these changes!**
-
 ## <a name="RtTargetFile"></a> RtTargetFile (string)
 This property points target file where to put generated sources. 
 It is not used if `RtDivideTypesAmongFiles='true'` specified.
