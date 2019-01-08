@@ -5,7 +5,7 @@ as Reinforced.Typings.targets that is located in its package `/build` directory.
 
 Reinforced.Typings has completely few build parameters that are listed below.
 
-Default Reinforced.Typings.settings.xml file is located [here](https://github.com/reinforced/Reinforced.Typings/blob/master/package/content/Reinforced.Typings.settings.xml)
+Default Reinforced.Typings.settings.xml file is located [here](https://github.com/reinforced/Reinforced.Typings/blob/master/stuff/Reinforced.Typings.settings.xml)
 ## <a name="_toc"></a> Table of contents
 - [RtTargetFile](#RtTargetFile)
 - [RtConfigurationMethod](#RtConfigurationMethod)
