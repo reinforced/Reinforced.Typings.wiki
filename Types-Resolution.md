@@ -25,7 +25,7 @@ Both nullables and simple types will be resolved to `RtSimpleTypeName` AST.
 * Everything that is non-generic dictionary (implements `System.Collections.IDictionary`) will be resolved to `{ [key:any] :any }`. Reinforced.Typings will produce warning in this case because TypeScript hashes can have only `number` or `string` as key. Try to avoid using nongeneric Dictionaries
 * Everything that implements `System.Collections.Generic.IDictionary<,>`, `System.Collections.Generic.IReadOnlyDictionary<,>` or has type `System.Collections.Generic.Dictionary<,>` will be resolved as TypeScript hash `{ [key:TKey]:TValue }` where both `TKey` and `TValue` will be resolved according to current rules. In case is `TKey` is not either `number` or `string` - warning will be produced
 
-Dictionaries are resolver to `RtDictionaryType` AST.
+Dictionaries are resolved to `RtDictionaryType` AST.
 
 ### Collections
 
