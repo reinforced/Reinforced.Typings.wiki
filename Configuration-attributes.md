@@ -288,9 +288,10 @@ This attribute only makes sense in case of [[Export to multiple files|Configurin
 [Back to TOC](#_toc)
 
 ## <a name="TsThirdParty"></a> TsThirdParty (_not required_)
-*Result in .ts:* every time you are using type marked with `[TsThirdParty]` - RT will produce its full qualified name, but will not generate its code. It is useful to make C# dummies for some types from third-party libraries using this attribute. By using `[TsThirdPartyImport]` / `[TsThirdPartyReference]` you can specify set of imports and references that will be added to every file where mentioned third-party type is used. The syntax of `[TsThirdPartyImport]` / `[TsThirdPartyReference]` is same as for `[TsAddTypeImport]` / `[TsAddTypeReference]` attributes
+*Result in .ts:* every time you are using type marked with `[TsThirdParty]` - RT will produce its full qualified name, but will not generate its code. It is useful to make C# dummies for some types from third-party libraries using this attribute. By using `[TsThirdPartyImport]` / `[TsThirdPartyReference]` you can specify set of imports and references that will be added to every file where mentioned third-party type is used. The syntax of `[TsThirdPartyImport]` / `[TsThirdPartyReference]` is same as for `[TsAddTypeImport]` / `[TsAddTypeReference]` attributes.
+Also works on generic types (generics will be correctly substituted)
 
-*Applicable to:* C# enumeration value
+*Applicable to:* C# enumeration / class / interface
 
 Properties: 
 
