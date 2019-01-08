@@ -13,6 +13,7 @@ Default Reinforced.Typings.settings.xml file is located [here](https://github.co
 - [RtTargetDirectory](#RtTargetDirectory)
 - [RtBypassTypeScriptCompilation](#RtBypassTypeScriptCompilation)
 - [RtDisable](#RtDisable)
+- [RtForceTargetFramework](#RtForceTargetFramework)
 
 ## Important!
 
@@ -79,5 +80,9 @@ disable typescripts build.
 Disables Reinforced.Typings generation on build. Use it when it is necessary to temporary disable 
 typings generation.
 
+[Back to TOC](#_toc)
+
+## <a name="RtForceTargetFramework"></a> RtForceTargetFramework (string)
+Not always RT can correctly track what version of .NET framework you are using to pick valid CLI executable. If you experience some problems with it - uncomment and use this parameter to point RT the correct .NET version (```net45```, ```net461```, ```netcoreapp1.0```, etc)
 [Back to TOC](#_toc)
 
