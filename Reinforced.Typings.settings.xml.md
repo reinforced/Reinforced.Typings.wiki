@@ -42,7 +42,7 @@ be used.
 
 
 ## <a name="RtDivideTypesAmongFiles"></a> RtDivideTypesAmongFiles (boolean)
-By default all of your typings will be located in single file specified by RtTargetFile.
+By default all of your typings will be located in single file specified by ```RtTargetFile```.
 It may be heavy for large projects because you will get single large file containing signinficant
 part of TS sources. It could lead to various problems (e.g. monstrous SCM merges). 
 So here we have RtDivideTypesAmongFiles parameter that will make Reinforced.Typings 
