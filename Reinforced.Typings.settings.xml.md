@@ -29,7 +29,7 @@ If you dont want to use attributes for some reason then here you can
 specify full-qualified configuration method name (including namespace, 
 type and method name, e.g. `My.Assembly.Configuration.ConfigureTypings`) 
 of method that consumes `Reinforced.Typings.Fluent.ConfigurationBuilder` type
-and is void (nothing returns). This method will be executed to build 
+and is void (returns nothing). This method will be executed to build 
 types exporting configuration in fluent manner.
 Surely you can continue using attributes. Also fluent configuration methods
 could not provide a way to configure some specific things (generics parameters
