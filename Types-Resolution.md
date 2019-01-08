@@ -12,7 +12,7 @@ Reinforced.Typings automatically resolves your types according to following (mor
 
 ### Nullables
 
-* Nullables are resolved as they are not nullables. In future it is possible to embed strict type checks here
+* Nullables are resolved as they are not nullables. You can enable `AutoOptionalProperties` option in [`[TsGlobal]`](https://github.com/reinforced/Reinforced.Typings/wiki/Configuration-attributes#TsGlobal) attribute or use corresponding fluent configuration method to make RT export properties of `Nullable<>` type as optional properties if you wish.
 
 Both nullables and simple types will be resolved to `RtSimpleTypeName` AST.
 
