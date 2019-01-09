@@ -1,3 +1,14 @@
+* 1.5
+    * Reference Processor feature
+    * Exported members reordering functionality 
+    * `[ThirdParty]` attribute and fluent configuration
+    * Fluent configuration refactoring
+    * Constructors generation feature
+    * ForceNullable behavior revised
+    * Lots of bugfixes
+    * .NET Core 2.2 support
+    * CLI/task/bootstrapper fixes
+    * ```RtForceTargetFramework``` parameter added
 * 1.4.94
     * Enum string initializers
     * .NET Core 2.1 bugfix
