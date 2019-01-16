@@ -1,6 +1,6 @@
-Fluent configuration is Reinforced.Typings configuration specified as sequence of calls to `Reinforced.Typings.Fluent.ConfigurationBuilder` class. It is somehow more comfortable than attributes configuration in some cases. Anyway fluent configuration does not restrict attributes configuration somehow. So attributes are safe to be used together with fluent configuration. 
+Fluent configuration is Reinforced.Typings configuration specified as sequence of calls to `Reinforced.Typings.Fluent.ConfigurationBuilder` class. It is easier to use than attributes configuration in some cases. Anyway fluent configuration does not restrict attributes configuration. So attributes are safe to be used together with fluent configuration. 
 
-**Important!** If attributes configuration contrary to the fluent configuration then RT will act according to **fluent** configuration.
+**Important!** If attributes configuration are contrary to the fluent configuration then RT will act according to **fluent** configuration.
 
 ## Table of contents
 -   [Starting with fluent configuration](#starting-with-fluent-configuration)
@@ -21,7 +21,7 @@ Fluent configuration is Reinforced.Typings configuration specified as sequence o
 ## Starting with fluent configuration
 To enable fluent configuration for Reinforced.Typings follow 3 simple steps:
 
-1. Create static class containing static method that consumes instance of `Reinforced.Typings.Fluent.ConfigurationBuilder` as follows:
+1. Create a static class containing a static method that consumes instance of `Reinforced.Typings.Fluent.ConfigurationBuilder` as follows:
 
     ```C#
     using Reinforced.Typings.Fluent;
@@ -36,14 +36,14 @@ To enable fluent configuration for Reinforced.Typings follow 3 simple steps:
         }    
     }
     ```
-2. Go to [[Reinforced.Typings.settings.xml]] and set there `RtConfigurationMethod` parameter to **full-qualified** name of `Configure` method as follows:
+2. Go to [[Reinforced.Typings.settings.xml]] and set there `RtConfigurationMethod` parameter to a **full-qualified** name of `Configure` method as follows:
 
     ```xml
     ...
         <RtConfigurationMethod>YourProjectNamespace.ReinforcedTypingsConfiguration.Configure</RtConfigurationMethod>
     ...
     ```
-3. Rebuild your solution. Now your TypeScript code will be generated according to calls made to ConfigurationBuilder. 
+3. Rebuild your solution. Your TypeScript code will be generated according to calls made to ConfigurationBuilder. 
 
 ## Configuration builder methods - single and plural
 Configuration builder contains **8 main methods**: 
@@ -104,7 +104,7 @@ public static void Configure(ConfigurationBuilder builder)
     // as TS interfaces including all public methods and all public properties            
 }
 ```
-Note that in "single" fluent methods returns generic builders but "plural" dont. So you can use strongly typed calls e.g. to specify configuration for particular properties when you are using "single" method. Due to C# type system this approach is not applicable for "plural" methods:
+Note that in "single" fluent methods returns generic builders but "plural" doesn't. So you can use strongly typed calls e.g. to specify configuration for particular properties when you are using "single" method. Due to C# type system this approach is not applicable for "plural" methods:
 ```C#
 public static void Configure(ConfigurationBuilder builder)
 {
