@@ -7,7 +7,7 @@ Reinforced.Typings has completely few build parameters that are listed below.
 
 Default Reinforced.Typings.settings.xml file is located [here](https://github.com/reinforced/Reinforced.Typings/blob/master/stuff/Reinforced.Typings.settings.xml)
 
-_Keep in mind that **you have to** reload your project/solution after editing this file because MSBuild can not catch changes immediately._
+_Keep in mind that **you have to reload your project/solution** after editing this file because MSBuild can not catch changes immediately._
 
 ## <a name="_toc"></a> Table of contents
 - [RtTargetFile](#RtTargetFile)
