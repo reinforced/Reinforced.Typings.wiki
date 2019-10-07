@@ -40,7 +40,7 @@ This step is also optional, but _by default Reinforced.Typings will export each 
 
 Now you can rebuild your project and include generated files to solution. That's all. 
 
-Please do not care about references in generated files manually. Reinforced.Typings will **automatically** generate valid `<refernece ...>`s (or `import`s in case of using modules) directives in each exported file. Normally you do not have to do anything extra to arrange references. Regardless of files number. Anyway, Reinforced.Typings cannot handle cyclomatic references automatically, you it is entirely up to you to build your files structure in way to do not make it cyclomatic-referenced. 
+Please do not care about references in generated files manually. Reinforced.Typings will **automatically** generate valid `<reference ...>`s (or `import`s in case of using modules) directives in each exported file. Normally you do not have to do anything extra to arrange references. Regardless of files number. Anyway, Reinforced.Typings cannot handle cyclomatic references automatically, you it is entirely up to you to build your files structure in way to do not make it cyclomatic-referenced. 
 
 ## Notes about references
 
@@ -64,7 +64,7 @@ There are several additional ways to operate imports:
 
 ## In unit tests
 
-Multiple files export and references are extremely important topics and there fore are considered in Reinforced.Typings Refereces tests. Please check them to catch the point and get more additional information:
+Multiple files export and references are extremely important topics and are considered in Reinforced.Typings References tests. Please check them to catch the point and get more additional information:
 
 * [ReferencesPart1 unit test](https://github.com/reinforced/Reinforced.Typings/blob/master/Reinforced.Typings.Tests/SpecificCases/SpecificTestCases.ReferencesPart1.cs)
 * [ReferencesPart2 unit test](https://github.com/reinforced/Reinforced.Typings/blob/master/Reinforced.Typings.Tests/SpecificCases/SpecificTestCases.ReferencesPart2.cs)

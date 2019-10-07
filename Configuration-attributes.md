@@ -13,11 +13,10 @@ All attributes are located under Reinforced.Typings.Attributes namespace and has
 - [TsIgnore](#TsIgnore)
 - [TsAddTypeReference / TsReference](#TsAddTypeReference)
 - [TsFile](#TsFile)
-
-## New atributes since 1.3.0 version
 - [TsGlobal](#TsGlobal)
 - [TsDecorator](#TsDecorator)
 - [TsAddTypeImport / TsImport](#TsAddTypeImport)
+- [TsThirdParty / TsThirdPartyImport / TsThirdPartyReference](#TsThirdParty)
 
 ## <a name="TsGlobal"></a> TsGlobal (_not required_)
 
@@ -41,6 +40,9 @@ Properties:
 | DiscardNamespacesWhenUsingModules | bool | false | When true, RT will _totally_ ignore all namespaces when exporting. This parameter does not work without **UseModules** parameter  |
 | ExportPureTypings | bool | false | Since `.d.ts` has a slightly different syntax than a regular `.ts` file, RT has that boolean parameter that controls generation mode switch between `.ts`/`.d.ts`. If this option set to true, then export will be performed in `.d.ts` manner (only typings, declare module etc). Otherwise, export will be performed in manner of regular `.ts` file  |
 | Priority | double | 0 | Sets priority of `[TsGlobal]` attribute. It makes sense when you have many assemblies with many `[TsGlobal]` attributes. Then, the one with highest priority will be used |
+| ReferenceProcessorType | Type | null | You can specify implementation of reference processor here (any class, derived from `Reinforced.Typings.ReferencesInspection.ReferenceProcessorBase`) to take full control of references/imports within generated files |
+| ReorderMembers | bool | false | Gets or sets whether class/interface members reordering (aphabetical, constructors-fields-properties-methods) is enabled. Warning! Enabling this option discards .Order fluent calls as well as "Order" member attributes property |
+| AutoOptionalProperties | bool | false | Tells RT to turn all class/interface nullable properties into TypeScript optional (e.g. `prop? :boolean`) ones |
 
 [Back to TOC](#_toc)
 
@@ -103,7 +105,7 @@ Properties:
 | Name | string | null | Overrides name |
 | ForceNullable | bool | false | Forces property to be nullable. E.g. `field:boolean` becomes `field?:boolean` when you specify `[TsProperty(ForceNullable = true)]` in attribute configuration |
 | ShouldBeCamelCased | bool | false | When `true` then member name will be automatically converted to `camelCase` |
-| **Order** | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
+| Order | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
 [Back to TOC](#_toc)
 
 ## <a name="TsFunction"></a> TsFunction (_not required_)
@@ -120,8 +122,8 @@ Properties:
 | StrongType | Type | null | Similar to `Type`, but you can specify .NET type using typeof. It is useful e.g. for delegates. |
 | Name | string | null | Overrides name |
 | ShouldBeCamelCased | bool | false | When `true` then member name will be automatically converted to `camelCase` |
-| **Order** | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
-| **Implementation** | string | empty | Inline function code to be converted to RtRaw and used as function body |
+| Order | double | 0 | Defines order this class member will be exported in. Greater order means that member will be placed lower in resulting file |
+| Implementation | string | empty | Inline function code to be converted to RtRaw and used as function body |
 
 [Back to TOC](#_toc)
 
@@ -138,8 +140,10 @@ Properties:
 | IncludeNamespace | bool | true | If `true` then exported member will be placed to corresponding `module`. Otherwise will be left in root namespace |
 | Name | string | null | Overrides name |
 | Namespace | string | null | Overrides interface namespace (module) |
-| **IsConst** | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
-| **Order** | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
+| IsConst | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
+| Order | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
+| UseString | boolean | false | Gets or sets whetner enum fields must be exported with string initializers (TypeScript 2.4) |
+
 [Back to TOC](#_toc)
 
 ## <a name="TsValue"></a> TsValue (_not required_)
@@ -152,6 +156,8 @@ Properties:
 | Property name | Type | Default | Description |
 |---------------|------|---------------|-------------|
 | Name | string | null | Overrides name |
+| Initializer | string | null | Overrides enum value's string initializer. Works only usage of string initializers either with ```[TsEnum]``` attribute or fluent configuration. Please escape quotes manually. |
+
 [Back to TOC](#_toc)
 
 ## <a name="TsParameter"></a> TsParameter (_not required_)
@@ -278,5 +284,20 @@ This attribute only makes sense in case of [[Export to multiple files|Configurin
 |---------------|------|---------------|-------------|
 | Decorator | string | null | Decorator text - everything that must follow after `@`. E.g. if you want to produce `@apicall()` decorator on your method then add `[TsDecorator("apicall()")]` on it. `@` will be added automatically because RT must have something to do |
 | Order | double | 0 | Specifies decorator order. Ther greater order is - the "righter" decorator will appear |
+
+[Back to TOC](#_toc)
+
+## <a name="TsThirdParty"></a> TsThirdParty (_not required_)
+*Result in .ts:* every time you are using type marked with `[TsThirdParty]` - RT will produce its full qualified name, but will not generate its code. It is useful to make C# dummies for some types from third-party libraries using this attribute. By using `[TsThirdPartyImport]` / `[TsThirdPartyReference]` you can specify set of imports and references that will be added to every file where mentioned third-party type is used. The syntax of `[TsThirdPartyImport]` / `[TsThirdPartyReference]` is same as for `[TsAddTypeImport]` / `[TsAddTypeReference]` attributes.
+Also works on generic types (generics will be correctly substituted)
+
+*Applicable to:* C# enumeration / class / interface
+
+Properties: 
+
+| Property name | Type | Default | Description |
+|---------------|------|---------------|-------------|
+| Name | string | null | Full quialified name of third party type to avoid dealing with namespaces, I letters etc |
+
 
 [Back to TOC](#_toc)
