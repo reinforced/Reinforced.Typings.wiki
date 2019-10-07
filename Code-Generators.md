@@ -1,5 +1,3 @@
-## Reinforced.Typings customization technics
-
 Besides out-of-the-box features, Reinforced.Typings supplies flexible approaches to customize TypeScript output by providing varios extension points. Hereby I will briefly tell about how to use them to achieve your goals.
 
 ### How RT works?
