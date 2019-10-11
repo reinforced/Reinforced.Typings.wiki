@@ -30,7 +30,7 @@ You can inherit one of them and override the `Visit*` methods in order to deeply
 ## How do I use code generators?
 
 Basic flow is:
-1) Inherit existing code generator that fits your abilities, customize it
+1) Inherit existing code generator that fits your needs, customize it
 2) Point RT to use this code generator
 
 Assume that we have implemented following code generators:
