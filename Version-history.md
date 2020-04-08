@@ -1,3 +1,19 @@
+* 1.5.7
+    * Assembly Regex (partial fix for .net framework 3.1.1 and upcoming versions)
+* 1.5.6
+    * Support for .NET Core 3.1
+* 1.5.4
+    * .NET Core 3.0 Support
+    * Bugfixes
+* 1.5.3
+    * fix bug #125
+    * fix bug #119
+    * fix bug #114
+* 1.5.2
+    * Documentation lookup bugfixes
+    * Visitor overrides
+* 1.5.1
+    * MacOS/Linux fixes
 * 1.5
     * Reference Processor feature
     * Exported members reordering functionality 
@@ -9,6 +25,13 @@
     * .NET Core 2.2 support
     * CLI/task/bootstrapper fixes
     * ```RtForceTargetFramework``` parameter added
+* 1.4.97
+    * MSBuild behavior fixes
+* 1.4.96
+    * .NET Core 2.2 support
+    * Moved builds to Cake
+    * #92 Setting changes are not respected within Visual Studio until restart - fixed
+    * For better flexibility added RtForceTargetFramework configuration setting
 * 1.4.94
     * Enum string initializers
     * .NET Core 2.1 bugfix
