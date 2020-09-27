@@ -12,7 +12,7 @@ It will install following components:
 - RT .dll library to be used in project. It contains configuration classes, attributes and other stuff
 - RT command-line utility that will be called every project's build and generate TypeScript typings for your project's assembly
 - MSBuild script parts (.targets file and .dll containing MSBuild task for calling RT CLI)
-- RT configuration file ([Reinforced.Typings.settings.xml](https://github.com/reinforced/Reinforced.Typings/blob/master/package/content/Reinforced.Typings.settings.xml)) that is being added to your project root. 
+- RT configuration file ([Reinforced.Typings.settings.xml](https://github.com/reinforced/Reinforced.Typings/blob/master/stuff/Reinforced.Typings.settings.xml)) that is being added to your project root. 
 
 RT has 3 configuration points:
 - **[[Reinforced.Typings.settings.xml]]** file contains common generation properties. This file is well-documented. Feel free to read configuration parameters description [right inside this file](https://github.com/reinforced/Reinforced.Typings/blob/master/package/content/Reinforced.Typings.settings.xml). Please do not delete or move this file out of project root. Actually Reinforced.Typings.settings.xml is MSBuild script part being executed each build. It is referenced inside Reinforced.Typings.targets file that is referenced  and contains necessary properties to successfully run code generation.
