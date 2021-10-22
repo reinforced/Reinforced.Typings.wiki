@@ -1,4 +1,16 @@
-All attributes are located under Reinforced.Typings.Attributes namespace and has good XMLDOC. Feel free to use it. All atributes are inheritance-friendly and contains overrideable properties. Here is full list with descriptions and purposes. In table below "Required" means that if you wont place mentioned attribute above member then it will NOT be exported.
+All attributes are located under Reinforced.Typings.Attributes namespace and has good XMLDOC. Feel free to use it - open up your Program.cs or Startup.cs file and add the following at the top:
+
+`
+using Reinforced.Typings.Attributes;
+[assembly: TsGlobal(
+    UseModules = true,
+    AutoOptionalProperties = true,
+    DiscardNamespacesWhenUsingModules = true,
+    ExportPureTypings = true
+)]
+`
+
+All atributes are inheritance-friendly and contains overrideable properties. Here is full list with descriptions and purposes. In table below "Required" means that if you wont place mentioned attribute above member then it will NOT be exported.
 
 ## <a name="_toc"></a> Table of contents
 - [TsInterface](#TsInterface)
