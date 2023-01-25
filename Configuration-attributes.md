@@ -91,7 +91,7 @@ Properties:
 |---------------|------|---------------|-------------|
 | AutoExportMethods | bool | true | Controls automatic export of all interface/class methods. If false then you will have to manually arrange `[TsFunction]` above methods being exported |
 | AutoExportProperties | bool | true | Similar to `AutoExportMethods` but for properties |
-| AutoExportFields | bool | true | Similar to `AutoExportProperties` but for fields |
+| AutoExportFields | bool | false | Similar to `AutoExportProperties` but for fields |
 | AutoExportConstructors | bool | false | Enables automatic export of class constructor |
 | IncludeNamespace | bool | true | If `true` then exported member will be placed to corresponding `module`. Otherwise will be left in root namespace |
 | Name | string | null | Overrides name |
