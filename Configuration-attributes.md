@@ -154,7 +154,7 @@ Properties:
 | Namespace | string | null | Overrides interface namespace (module) |
 | IsConst | boolean | false | Produces const enum (TS 2.4.2) instead of regular one |
 | Order | double | 0 | Defines order this enum will be exported in. Greater order - enum is placed lower in target file |
-| UseString | boolean | false | Gets or sets whetner enum fields must be exported with string initializers (TypeScript 2.4) |
+| UseString | boolean | false | Gets or sets whether enum fields must be exported with string initializers (TypeScript 2.4) |
 
 [Back to TOC](#_toc)
 
